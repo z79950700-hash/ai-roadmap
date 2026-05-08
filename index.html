@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI转行指南 — 程序员的AI学习路径</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">🤖 AI转行指南</a>
+    <ul class="nav-links">
+      <li><a href="#roadmap">路线图</a></li>
+      <li><a href="#theory">理论知识</a></li>
+      <li><a href="#demos">Demo练习</a></li>
+      <li><a href="#interview">模拟面试</a></li>
+      <li><a href="#resources">资源</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-badge">面向程序员的AI转行完整指南</div>
+    <h1 class="hero-title">从<span class="gradient-text">工程师</span>到<br><span class="gradient-text">AI工程师</span></h1>
+    <p class="hero-desc">系统化的理论学习路径 · 动手实践Demo · 真实面试模拟<br>帮助有编程基础的你快速切入AI领域</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8+</span><span class="stat-label">核心模块</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">面试题</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label">代码示例</span></div>
+      <div class="stat"><span class="stat-num">6-12</span><span class="stat-label">月转行周期</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#roadmap" class="btn btn-primary">开始学习路径 →</a>
+      <a href="#interview" class="btn btn-ghost">直接刷面试题</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">ROADMAP</span>
+      <h2>AI转行路线图</h2>
+      <p>为有编程基础的工程师设计，按阶段系统推进</p>
+    </div>
+    <div class="roadmap-grid">
+      <div class="roadmap-card phase-1">
+        <div class="phase-badge">Phase 1 · 1-2月</div>
+        <h3>🧮 数学&amp;Python基础</h3>
+        <p>AI的地基，缺一不可</p>
+        <ul>
+          <li>线性代数：向量、矩阵、特征值</li>
+          <li>微积分：梯度、链式法则、偏导数</li>
+          <li>概率统计：分布、贝叶斯、信息熵</li>
+          <li>NumPy / Pandas / Matplotlib</li>
+          <li>Python科学计算生态</li>
+        </ul>
+        <div class="phase-resources">推荐：《线性代数的本质》3Blue1Brown · MIT 18.06</div>
+      </div>
+      <div class="roadmap-card phase-2">
+        <div class="phase-badge">Phase 2 · 2-3月</div>
+        <h3>🤖 机器学习基础</h3>
+        <p>掌握经典算法与sklearn实践</p>
+        <ul>
+          <li>监督学习：线性回归、逻辑回归、SVM、决策树</li>
+          <li>集成方法：随机森林、XGBoost、LightGBM</li>
+          <li>无监督学习：K-Means、PCA、DBSCAN</li>
+          <li>模型评估：交叉验证、混淆矩阵、ROC曲线</li>
+          <li>特征工程与数据预处理</li>
+        </ul>
+        <div class="phase-resources">推荐：《Hands-On ML》Géron · fast.ai course</div>
+      </div>
+      <div class="roadmap-card phase-3">
+        <div class="phase-badge">Phase 3 · 2-3月</div>
+        <h3>🧠 深度学习</h3>
+        <p>神经网络到Transformer</p>
+        <ul>
+          <li>前馈网络：反向传播、激活函数、优化器</li>
+          <li>CNN：卷积、池化、ResNet、EfficientNet</li>
+          <li>RNN/LSTM：序列建模、注意力机制</li>
+          <li>Transformer：Self-Attention、BERT、GPT架构</li>
+          <li>PyTorch实战</li>
+        </ul>
+        <div class="phase-resources">推荐：《Deep Learning》花书 · CS231n · CS224n</div>
+      </div>
+      <div class="roadmap-card phase-4">
+        <div class="phase-badge">Phase 4 · 1-2月</div>
+        <h3>🚀 专业方向选择</h3>
+        <p>根据兴趣深化一个方向</p>
+        <ul>
+          <li>NLP / LLM工程：RAG、Fine-tuning、Prompt Engineering</li>
+          <li>计算机视觉：目标检测、分割、多模态</li>
+          <li>推荐系统：协同过滤、图神经网络</li>
+          <li>强化学习：Q-Learning、PPO、RLHF</li>
+          <li>MLOps：模型部署、监控、AB测试</li>
+        </ul>
+        <div class="phase-resources">推荐：Hugging Face课程 · LangChain文档</div>
+      </div>
+      <div class="roadmap-card phase-5">
+        <div class="phase-badge">Phase 5 · 持续</div>
+        <h3>⚙️ 工程实践</h3>
+        <p>把模型带入生产环境</p>
+        <ul>
+          <li>模型部署：FastAPI、TorchServe、Triton</li>
+          <li>容器化：Docker、Kubernetes</li>
+          <li>特征存储：Feast、Tecton</li>
+          <li>实验追踪：MLflow、Weights &amp; Biases</li>
+          <li>数据管道：Airflow、Spark</li>
+        </ul>
+        <div class="phase-resources">推荐：《Designing ML Systems》· MLOps课程</div>
+      </div>
+      <div class="roadmap-card phase-6">
+        <div class="phase-badge">Phase 6 · 求职</div>
+        <h3>💼 项目&amp;求职</h3>
+        <p>构建作品集，冲击目标岗位</p>
+        <ul>
+          <li>GitHub Portfolio：3-5个完整项目</li>
+          <li>Kaggle竞赛：Top 10%以上成绩</li>
+          <li>技术博客：展示思考深度</li>
+          <li>算法面试：LeetCode + ML系统设计</li>
+          <li>目标岗位：ML Engineer / AI Engineer / DS</li>
+        </ul>
+        <div class="phase-resources">推荐：《ML System Design》· Chip Huyen博客</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEORY -->
+<section class="section section-dark" id="theory">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">THEORY</span>
+      <h2>理论知识库</h2>
+      <p>核心概念与算法原理，面试必备</p>
+    </div>
+    <div class="theory-tabs">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="ml">机器学习</button>
+        <button class="tab-btn" data-tab="dl">深度学习</button>
+        <button class="tab-btn" data-tab="nlp">NLP &amp; LLM</button>
+        <button class="tab-btn" data-tab="math">数学基础</button>
+        <button class="tab-btn" data-tab="eval">模型评估</button>
+      </div>
+      <div class="tab-content">
+        <!-- ML TAB -->
+        <div class="tab-panel active" id="tab-ml">
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>线性回归</h4>
+              <div class="formula">ŷ = Xw + b &nbsp;|&nbsp; L = ||Xw - y||²</div>
+              <p>通过最小化均方误差拟合线性关系。正规方程 w=(XᵀX)⁻¹Xᵀy 给出解析解；梯度下降用于大规模数据。</p>
+              <div class="theory-tags"><span>监督学习</span><span>回归</span><span>凸优化</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>逻辑回归</h4>
+              <div class="formula">P(y=1|x) = σ(wᵀx) = 1/(1+e⁻ᵛˣ)</div>
+              <p>用Sigmoid将线性输出映射到[0,1]概率。损失函数为交叉熵，本质是最大似然估计。尽管名字有回归，实为分类算法。</p>
+              <div class="theory-tags"><span>分类</span><span>概率</span><span>MLE</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>SVM</h4>
+              <div class="formula">max 2/||w|| &nbsp;s.t. yᵢ(wᵀxᵢ+b)≥1</div>
+              <p>最大化分类间隔。通过核技巧（RBF、多项式）处理非线性问题。支持向量是决定超平面的关键样本点。</p>
+              <div class="theory-tags"><span>核技巧</span><span>间隔最大化</span><span>凸优化</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>决策树 &amp; 随机森林</h4>
+              <div class="formula">Gini = 1 - Σpᵢ² &nbsp;|&nbsp; IG = H(S) - Σ|Sᵥ|/|S|H(Sᵥ)</div>
+              <p>决策树通过信息增益/基尼系数递归分裂特征。随机森林=Bagging+特征随机采样，降低方差，防止过拟合。</p>
+              <div class="theory-tags"><span>集成</span><span>Bagging</span><span>可解释性</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>XGBoost / GBDT</h4>
+              <div class="formula">F(x) = Σₘ αₘhₘ(x) &nbsp;梯度提升</div>
+              <p>Boosting串行集成：每棵树拟合前一轮残差。XGBoost加入二阶梯度、正则化、列采样，是结构化数据的王者。</p>
+              <div class="theory-tags"><span>Boosting</span><span>GBDT</span><span>正则化</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>K-Means 聚类</h4>
+              <div class="formula">min Σₖ Σ_{x∈Cₖ} ||x - μₖ||²</div>
+              <p>EM迭代：分配每个点到最近质心 → 更新质心。对初始化敏感（K-Means++改进）。K值选择用Elbow法或轮廓系数。</p>
+              <div class="theory-tags"><span>无监督</span><span>聚类</span><span>EM</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- DL TAB -->
+        <div class="tab-panel" id="tab-dl">
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>反向传播</h4>
+              <div class="formula">∂L/∂w = ∂L/∂ŷ · ∂ŷ/∂z · ∂z/∂w</div>
+              <p>链式法则从输出层反向传播梯度。计算图让自动微分成为可能。梯度消失问题促进了ReLU和残差连接的诞生。</p>
+              <div class="theory-tags"><span>自动微分</span><span>链式法则</span><span>优化</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>激活函数</h4>
+              <div class="formula">ReLU: max(0,x) &nbsp;|&nbsp; GELU: x·Φ(x)</div>
+              <p>引入非线性。ReLU计算高效但存在死亡ReLU问题；LeakyReLU、GELU（Transformer主流）改进了这一点。Sigmoid/Tanh用于输出层。</p>
+              <div class="theory-tags"><span>非线性</span><span>梯度流</span><span>ReLU</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>优化器对比</h4>
+              <div class="formula">Adam: m̂ₜ/(√v̂ₜ+ε) &nbsp;自适应学习率</div>
+              <p>SGD有动量但需调学习率；Adam自适应调整每个参数的学习率，收敛快；AdamW修复了L2正则的bug，是Transformer标配。</p>
+              <div class="theory-tags"><span>Adam</span><span>SGD</span><span>学习率</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>Batch Norm / Layer Norm</h4>
+              <div class="formula">LN: (x - μ)/σ · γ + β</div>
+              <p>BN在batch维度归一化，加速训练，适合CNN；LN在特征维度归一化，不依赖batch大小，是Transformer和RNN的标配。</p>
+              <div class="theory-tags"><span>归一化</span><span>训练稳定性</span><span>Transformer</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>Self-Attention</h4>
+              <div class="formula">Attention(Q,K,V) = softmax(QKᵀ/√dₖ)V</div>
+              <p>每个位置通过Query-Key相似度加权Value。Multi-Head允许关注不同子空间。位置编码补充位置信息。O(n²)复杂度是瓶颈。</p>
+              <div class="theory-tags"><span>Transformer</span><span>注意力</span><span>并行化</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>正则化技术</h4>
+              <div class="formula">Dropout: 训练时随机置零p比例神经元</div>
+              <p>L1稀疏化参数；L2权重衰减防止过大权重；Dropout是集成近似；早停（Early Stopping）监控验证集损失。Data Augmentation最有效。</p>
+              <div class="theory-tags"><span>过拟合</span><span>Dropout</span><span>正则化</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- NLP TAB -->
+        <div class="tab-panel" id="tab-nlp">
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>词嵌入</h4>
+              <div class="formula">Word2Vec: 最大化 Σ log P(context|word)</div>
+              <p>将词映射到稠密向量空间。Word2Vec（CBOW/Skip-gram）捕捉语义关系；GloVe利用全局共现矩阵；现代LLM使用动态上下文嵌入。</p>
+              <div class="theory-tags"><span>嵌入</span><span>语义</span><span>Word2Vec</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>BERT架构</h4>
+              <div class="formula">双向Transformer Encoder + MLM + NSP</div>
+              <p>预训练：遮蔽语言模型（MLM）预测被mask的词；Next Sentence Prediction理解句子关系。微调只需在顶部加任务头。开创了预训练-微调范式。</p>
+              <div class="theory-tags"><span>预训练</span><span>双向</span><span>微调</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>GPT / Decoder-Only LLM</h4>
+              <div class="formula">P(xₜ|x₁...xₜ₋₁) 自回归语言模型</div>
+              <p>Causal Attention确保只看到历史token。RLHF使模型对齐人类偏好。Emergent能力在规模超过临界点后涌现。Scaling Law预测性能。</p>
+              <div class="theory-tags"><span>自回归</span><span>RLHF</span><span>涌现能力</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>RAG 检索增强生成</h4>
+              <div class="formula">P(y|q) = P(y|q, retrieve(q, D))</div>
+              <p>检索相关文档 → 拼接到Prompt → LLM生成。解决知识截止和幻觉问题。向量数据库（Chroma、Pinecone）存储文档嵌入。Reranker提升精度。</p>
+              <div class="theory-tags"><span>RAG</span><span>向量检索</span><span>知识库</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>Fine-tuning 技术</h4>
+              <div class="formula">LoRA: W = W₀ + BA &nbsp;(r≪d)</div>
+              <p>全量微调成本高；LoRA只训练低秩矩阵，参数量降低100x；QLoRA在量化模型上LoRA，消费级GPU可行；Prompt Tuning只调soft prompt。</p>
+              <div class="theory-tags"><span>LoRA</span><span>PEFT</span><span>微调</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>Prompt Engineering</h4>
+              <div class="formula">Zero-shot → Few-shot → CoT → ReAct</div>
+              <p>Zero-shot直接提问；Few-shot提供示例；Chain-of-Thought引导逐步推理；ReAct结合推理和工具调用；Structured Output确保格式可解析。</p>
+              <div class="theory-tags"><span>CoT</span><span>Few-shot</span><span>提示词</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- MATH TAB -->
+        <div class="tab-panel" id="tab-math">
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>线性代数核心</h4>
+              <div class="formula">Av = λv &nbsp;特征值分解 &nbsp;|&nbsp; SVD: A = UΣVᵀ</div>
+              <p>矩阵=线性变换。特征值/特征向量描述变换的核心方向。SVD是PCA降维的基础。点积衡量相似度，是注意力机制的本质。</p>
+              <div class="theory-tags"><span>特征值</span><span>SVD</span><span>矩阵</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>微积分与梯度</h4>
+              <div class="formula">∇f(x) = [∂f/∂x₁, ..., ∂f/∂xₙ]ᵀ</div>
+              <p>梯度指向函数上升最快方向。梯度下降沿负梯度更新参数。Hessian矩阵描述曲率，二阶优化方法使用它。Jacobian用于向量函数求导。</p>
+              <div class="theory-tags"><span>梯度</span><span>优化</span><span>链式法则</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>概率论基础</h4>
+              <div class="formula">P(A|B) = P(B|A)P(A)/P(B) &nbsp;贝叶斯定理</div>
+              <p>条件概率和贝叶斯定理是朴素贝叶斯、HMM的基础。高斯分布在特征建模中无处不在。最大似然估计（MLE）是大多数损失函数的统计学解释。</p>
+              <div class="theory-tags"><span>贝叶斯</span><span>MLE</span><span>分布</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>信息论</h4>
+              <div class="formula">H(X) = -Σ p(x)log p(x) &nbsp;信息熵</div>
+              <p>熵衡量不确定性。交叉熵=信息熵+KL散度，是分类任务的损失函数。KL散度衡量分布差异（VAE、RLHF中的KL约束）。互信息衡量变量依赖。</p>
+              <div class="theory-tags"><span>信息熵</span><span>KL散度</span><span>交叉熵</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>凸优化</h4>
+              <div class="formula">f(λx+(1-λ)y) ≤ λf(x)+(1-λ)f(y)</div>
+              <p>凸函数局部最小=全局最小。深度学习是非凸问题，但实践中SGD仍然有效。鞍点比局部最小更常见，动量优化器有助于逃离鞍点。</p>
+              <div class="theory-tags"><span>凸函数</span><span>优化理论</span><span>鞍点</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>PCA降维</h4>
+              <div class="formula">Z = XW &nbsp;W由数据协方差矩阵前k个特征向量组成</div>
+              <p>找到方差最大的正交方向。SVD分解协方差矩阵得到主成分。用于可视化、去噪、压缩。t-SNE/UMAP用于高维数据的非线性可视化。</p>
+              <div class="theory-tags"><span>降维</span><span>SVD</span><span>协方差</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- EVAL TAB -->
+        <div class="tab-panel" id="tab-eval">
+          <div class="theory-grid">
+            <div class="theory-card">
+              <h4>分类评估指标</h4>
+              <div class="formula">F1 = 2·P·R/(P+R) &nbsp;|&nbsp; AUC-ROC</div>
+              <p>准确率在类别不均衡时失效。精确率/召回率的权衡用F1综合。ROC曲线展示TPR vs FPR在不同阈值的表现。AUC=0.5随机，越接近1越好。</p>
+              <div class="theory-tags"><span>F1</span><span>AUC</span><span>混淆矩阵</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>偏差-方差权衡</h4>
+              <div class="formula">Error = Bias² + Variance + Noise</div>
+              <p>高偏差=欠拟合（模型太简单）；高方差=过拟合（模型太复杂）。正则化降低方差；增加模型容量降低偏差。学习曲线诊断问题所在。</p>
+              <div class="theory-tags"><span>过拟合</span><span>欠拟合</span><span>偏差方差</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>交叉验证</h4>
+              <div class="formula">K-Fold: 将数据分K份，轮流验证</div>
+              <p>K=5或10最常用。分层K-Fold保持类别分布。时序数据用时间序列分割，避免未来信息泄露。Nested CV用于超参数搜索+模型评估。</p>
+              <div class="theory-tags"><span>验证</span><span>K-Fold</span><span>泛化</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>回归评估指标</h4>
+              <div class="formula">RMSE = √(Σ(ŷ-y)²/n) &nbsp;|&nbsp; R² = 1-SS_res/SS_tot</div>
+              <p>MAE对异常值鲁棒；RMSE惩罚大误差；R²衡量方差解释比例（1=完美）；MAPE对量纲不敏感。根据业务需求选指标。</p>
+              <div class="theory-tags"><span>RMSE</span><span>R²</span><span>回归</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>NLP评估</h4>
+              <div class="formula">BLEU = BP · exp(Σwₙ log pₙ)</div>
+              <p>BLEU衡量生成文本与参考的n-gram重叠，用于翻译；ROUGE用于摘要，衡量召回率；Perplexity衡量语言模型质量；人工评估仍是LLM的黄金标准。</p>
+              <div class="theory-tags"><span>BLEU</span><span>ROUGE</span><span>Perplexity</span></div>
+            </div>
+            <div class="theory-card">
+              <h4>A/B测试</h4>
+              <div class="formula">p-value &lt; 0.05: 拒绝零假设，结果显著</div>
+              <p>随机分流用户对照组/实验组。t检验比较均值差异；卡方检验比较比例；需预先计算样本量保证功效。线上评估胜过离线评估。</p>
+              <div class="theory-tags"><span>假设检验</span><span>统计显著性</span><span>线上评估</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section class="section" id="demos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">DEMOS</span>
+      <h2>动手实践 Demo</h2>
+      <p>可运行的代码示例，边学边练</p>
+    </div>
+    <div class="demo-tabs">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="demo-lr">线性回归</button>
+        <button class="tab-btn" data-tab="demo-nn">神经网络</button>
+        <button class="tab-btn" data-tab="demo-transformer">Transformer</button>
+        <button class="tab-btn" data-tab="demo-rag">RAG应用</button>
+        <button class="tab-btn" data-tab="demo-lora">LoRA微调</button>
+      </div>
+      <div class="tab-content">
+        <div class="tab-panel active" id="tab-demo-lr">
+          <div class="demo-layout">
+            <div class="demo-info">
+              <h3>从零实现线性回归</h3>
+              <p>用纯NumPy实现梯度下降，理解ML的基本循环：前向传播 → 计算损失 → 反向传播 → 更新参数。</p>
+              <div class="demo-points">
+                <div class="point">✓ 理解最小二乘法与梯度下降的等价性</div>
+                <div class="point">✓ 学会向量化运算避免循环</div>
+                <div class="point">✓ 可视化训练过程与损失曲线</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span>linear_regression.py</span><button class="copy-btn" data-target="code-lr">复制</button></div>
+              <pre id="code-lr"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="cm"># 生成合成数据</span>
+np.random.seed(<span class="num">42</span>)
+X = <span class="num">2</span> * np.random.rand(<span class="num">100</span>, <span class="num">1</span>)
+y = <span class="num">4</span> + <span class="num">3</span> * X + np.random.randn(<span class="num">100</span>, <span class="num">1</span>)
+
+<span class="cm"># 添加偏置项</span>
+X_b = np.c_[np.ones((<span class="num">100</span>, <span class="num">1</span>)), X]
+
+<span class="cm"># 梯度下降</span>
+lr = <span class="num">0.1</span>
+n_iter = <span class="num">1000</span>
+m = <span class="num">100</span>
+theta = np.random.randn(<span class="num">2</span>, <span class="num">1</span>)  <span class="cm"># 随机初始化</span>
+
+loss_history = []
+<span class="kw">for</span> i <span class="kw">in</span> range(n_iter):
+    <span class="cm"># 前向传播</span>
+    y_pred = X_b @ theta
+    
+    <span class="cm"># 计算MSE损失</span>
+    loss = np.mean((y_pred - y) ** <span class="num">2</span>)
+    loss_history.append(loss)
+    
+    <span class="cm"># 反向传播：计算梯度</span>
+    gradients = (<span class="num">2</span>/m) * X_b.T @ (y_pred - y)
+    
+    <span class="cm"># 更新参数</span>
+    theta -= lr * gradients
+
+<span class="cm"># 结果：theta ≈ [[4], [3]]</span>
+print(<span class="str">f"截距: {theta[0,0]:.3f}, 斜率: {theta[1,0]:.3f}"</span>)
+
+<span class="cm"># 对比正规方程的解析解</span>
+theta_normal = np.linalg.inv(X_b.T @ X_b) @ X_b.T @ y
+print(<span class="str">f"正规方程解: {theta_normal.ravel()}"</span>)</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-demo-nn">
+          <div class="demo-layout">
+            <div class="demo-info">
+              <h3>PyTorch神经网络训练</h3>
+              <p>用PyTorch构建完整的神经网络训练Pipeline，包含Dataset、DataLoader、训练循环、验证和保存。</p>
+              <div class="demo-points">
+                <div class="point">✓ 掌握PyTorch核心API</div>
+                <div class="point">✓ 实现训练/验证循环最佳实践</div>
+                <div class="point">✓ GPU加速与混合精度训练</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span>pytorch_nn.py</span><button class="copy-btn" data-target="code-nn">复制</button></div>
+              <pre id="code-nn"><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">from</span> torch.utils.data <span class="kw">import</span> DataLoader, TensorDataset
+
+<span class="cm"># 定义模型</span>
+<span class="kw">class</span> <span class="cls">MLP</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, in_dim, hidden, out_dim):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, hidden),
+            nn.BatchNorm1d(hidden),
+            nn.GELU(),
+            nn.Dropout(<span class="num">0.3</span>),
+            nn.Linear(hidden, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, out_dim)
+        )
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="kw">return</span> self.net(x)
+
+<span class="cm"># 训练函数</span>
+<span class="kw">def</span> <span class="fn">train</span>(model, loader, optimizer, criterion, device):
+    model.train()
+    total_loss = <span class="num">0</span>
+    <span class="kw">for</span> X, y <span class="kw">in</span> loader:
+        X, y = X.to(device), y.to(device)
+        optimizer.zero_grad()
+        loss = criterion(model(X), y)
+        loss.backward()          <span class="cm"># 反向传播</span>
+        torch.nn.utils.clip_grad_norm_(model.parameters(), <span class="num">1.0</span>)  <span class="cm"># 梯度裁剪</span>
+        optimizer.step()
+        total_loss += loss.item()
+    <span class="kw">return</span> total_loss / len(loader)
+
+<span class="cm"># 初始化</span>
+device = <span class="str">"cuda"</span> <span class="kw">if</span> torch.cuda.is_available() <span class="kw">else</span> <span class="str">"cpu"</span>
+model = MLP(<span class="num">10</span>, <span class="num">256</span>, <span class="num">2</span>).to(device)
+optimizer = torch.optim.AdamW(model.parameters(), lr=<span class="num">3e-4</span>, weight_decay=<span class="num">0.01</span>)
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=<span class="num">50</span>)
+criterion = nn.CrossEntropyLoss()
+
+<span class="cm"># 训练循环</span>
+<span class="kw">for</span> epoch <span class="kw">in</span> range(<span class="num">50</span>):
+    loss = train(model, train_loader, optimizer, criterion, device)
+    scheduler.step()
+    <span class="kw">if</span> epoch % <span class="num">10</span> == <span class="num">0</span>:
+        print(<span class="str">f"Epoch {epoch}: loss={loss:.4f}"</span>)</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-demo-transformer">
+          <div class="demo-layout">
+            <div class="demo-info">
+              <h3>Transformer自注意力机制</h3>
+              <p>从零实现Multi-Head Attention，理解Transformer的核心组件。这是理解GPT、BERT等所有大模型的基础。</p>
+              <div class="demo-points">
+                <div class="point">✓ 理解Q/K/V的计算过程</div>
+                <div class="point">✓ 缩放点积注意力防止梯度消失</div>
+                <div class="point">✓ 多头并行捕捉不同语义关系</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span>attention.py</span><button class="copy-btn" data-target="code-attn">复制</button></div>
+              <pre id="code-attn"><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">import</span> math
+
+<span class="kw">class</span> <span class="cls">MultiHeadAttention</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, d_model=<span class="num">512</span>, n_heads=<span class="num">8</span>):
+        super().__init__()
+        self.d_k = d_model // n_heads
+        self.n_heads = n_heads
+        <span class="cm"># Q/K/V 投影矩阵</span>
+        self.W_q = nn.Linear(d_model, d_model)
+        self.W_k = nn.Linear(d_model, d_model)
+        self.W_v = nn.Linear(d_model, d_model)
+        self.W_o = nn.Linear(d_model, d_model)
+        self.dropout = nn.Dropout(<span class="num">0.1</span>)
+
+    <span class="kw">def</span> <span class="fn">split_heads</span>(self, x, B):
+        <span class="cm"># (B, T, d_model) → (B, n_heads, T, d_k)</span>
+        x = x.view(B, -<span class="num">1</span>, self.n_heads, self.d_k)
+        <span class="kw">return</span> x.transpose(<span class="num">1</span>, <span class="num">2</span>)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x, mask=<span class="kw">None</span>):
+        B, T, _ = x.shape
+        Q = self.split_heads(self.W_q(x), B)  <span class="cm"># Query</span>
+        K = self.split_heads(self.W_k(x), B)  <span class="cm"># Key</span>
+        V = self.split_heads(self.W_v(x), B)  <span class="cm"># Value</span>
+
+        <span class="cm"># 缩放点积注意力</span>
+        scores = Q @ K.transpose(-<span class="num">2</span>, -<span class="num">1</span>) / math.sqrt(self.d_k)
+        <span class="kw">if</span> mask <span class="kw">is not None</span>:
+            scores = scores.masked_fill(mask == <span class="num">0</span>, float(<span class="str">'-inf'</span>))
+        attn = torch.softmax(scores, dim=-<span class="num">1</span>)
+        attn = self.dropout(attn)
+
+        <span class="cm"># 加权聚合Value</span>
+        out = (attn @ V).transpose(<span class="num">1</span>, <span class="num">2</span>)
+        out = out.contiguous().view(B, T, -<span class="num">1</span>)
+        <span class="kw">return</span> self.W_o(out), attn  <span class="cm"># 返回输出和注意力权重</span>
+
+<span class="cm"># 测试</span>
+attn = MultiHeadAttention(d_model=<span class="num">512</span>, n_heads=<span class="num">8</span>)
+x = torch.randn(<span class="num">2</span>, <span class="num">10</span>, <span class="num">512</span>)  <span class="cm"># batch=2, seq=10, d_model=512</span>
+out, weights = attn(x)
+print(<span class="str">f"输出: {out.shape}"</span>)     <span class="cm"># [2, 10, 512]</span>
+print(<span class="str">f"注意力权重: {weights.shape}"</span>)  <span class="cm"># [2, 8, 10, 10]</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-demo-rag">
+          <div class="demo-layout">
+            <div class="demo-info">
+              <h3>极简RAG系统</h3>
+              <p>构建一个本地知识库问答系统，理解RAG的核心流程：文档向量化 → 相似检索 → LLM生成。</p>
+              <div class="demo-points">
+                <div class="point">✓ 文档分块与向量化</div>
+                <div class="point">✓ 余弦相似度检索</div>
+                <div class="point">✓ 结合LangChain快速搭建</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span>rag_simple.py</span><button class="copy-btn" data-target="code-rag">复制</button></div>
+              <pre id="code-rag"><code><span class="kw">from</span> langchain.text_splitter <span class="kw">import</span> RecursiveCharacterTextSplitter
+<span class="kw">from</span> langchain_community.vectorstores <span class="kw">import</span> Chroma
+<span class="kw">from</span> langchain_openai <span class="kw">import</span> OpenAIEmbeddings, ChatOpenAI
+<span class="kw">from</span> langchain.chains <span class="kw">import</span> RetrievalQA
+
+<span class="cm"># 1. 加载并分块文档</span>
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=<span class="num">500</span>, chunk_overlap=<span class="num">50</span>
+)
+docs = splitter.create_documents([your_text])
+
+<span class="cm"># 2. 向量化 + 存储</span>
+embeddings = OpenAIEmbeddings()  <span class="cm"># 也可用本地 sentence-transformers</span>
+vectordb = Chroma.from_documents(docs, embeddings)
+
+<span class="cm"># 3. 构建检索链</span>
+llm = ChatOpenAI(model=<span class="str">"gpt-4o-mini"</span>, temperature=<span class="num">0</span>)
+qa_chain = RetrievalQA.from_chain_type(
+    llm=llm,
+    retriever=vectordb.as_retriever(search_kwargs={<span class="str">"k"</span>: <span class="num">3</span>}),
+    chain_type=<span class="str">"stuff"</span>,  <span class="cm"># 直接拼接检索文档</span>
+    return_source_documents=<span class="kw">True</span>
+)
+
+<span class="cm"># 4. 问答</span>
+result = qa_chain.invoke({<span class="str">"query"</span>: <span class="str">"什么是注意力机制?"</span>})
+print(result[<span class="str">"result"</span>])
+<span class="kw">for</span> doc <span class="kw">in</span> result[<span class="str">"source_documents"</span>]:
+    print(<span class="str">f"来源: {doc.metadata}"</span>)
+
+<span class="cm"># 进阶：添加Reranker提升精度</span>
+<span class="kw">from</span> langchain.retrievers <span class="kw">import</span> ContextualCompressionRetriever
+<span class="kw">from</span> langchain_cohere <span class="kw">import</span> CohereRerank
+compressor = CohereRerank(top_n=<span class="num">2</span>)
+compression_retriever = ContextualCompressionRetriever(
+    base_compressor=compressor,
+    base_retriever=vectordb.as_retriever(search_kwargs={<span class="str">"k"</span>: <span class="num">10</span>})
+)</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-demo-lora">
+          <div class="demo-layout">
+            <div class="demo-info">
+              <h3>LoRA微调大语言模型</h3>
+              <p>用QLoRA在消费级GPU上微调LLaMA/Qwen等开源模型，参数量减少100x，效果接近全量微调。</p>
+              <div class="demo-points">
+                <div class="point">✓ 4-bit量化降低显存占用</div>
+                <div class="point">✓ LoRA低秩适配原理</div>
+                <div class="point">✓ 使用HuggingFace PEFT库</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><span>lora_finetune.py</span><button class="copy-btn" data-target="code-lora">复制</button></div>
+              <pre id="code-lora"><code><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+<span class="kw">from</span> peft <span class="kw">import</span> LoraConfig, get_peft_model, TaskType
+<span class="kw">from</span> trl <span class="kw">import</span> SFTTrainer, SFTConfig
+
+<span class="cm"># 1. 4-bit量化加载模型（QLoRA）</span>
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=<span class="kw">True</span>,
+    bnb_4bit_quant_type=<span class="str">"nf4"</span>,
+    bnb_4bit_compute_dtype=torch.bfloat16
+)
+model = AutoModelForCausalLM.from_pretrained(
+    <span class="str">"Qwen/Qwen2.5-7B-Instruct"</span>,
+    quantization_config=bnb_config,
+    device_map=<span class="str">"auto"</span>
+)
+
+<span class="cm"># 2. 配置LoRA（只训练低秩矩阵）</span>
+lora_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM,
+    r=<span class="num">16</span>,           <span class="cm"># 低秩矩阵的秩</span>
+    lora_alpha=<span class="num">32</span>,   <span class="cm"># 缩放系数</span>
+    lora_dropout=<span class="num">0.05</span>,
+    <span class="cm"># 只在注意力层注入LoRA</span>
+    target_modules=[<span class="str">"q_proj"</span>, <span class="str">"v_proj"</span>, <span class="str">"k_proj"</span>, <span class="str">"o_proj"</span>]
+)
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()
+<span class="cm"># 可训练参数: ~0.5% 总参数</span>
+
+<span class="cm"># 3. 训练</span>
+trainer = SFTTrainer(
+    model=model,
+    train_dataset=dataset,
+    args=SFTConfig(
+        output_dir=<span class="str">"./lora-output"</span>,
+        num_train_epochs=<span class="num">3</span>,
+        per_device_train_batch_size=<span class="num">4</span>,
+        gradient_accumulation_steps=<span class="num">4</span>,
+        learning_rate=<span class="num">2e-4</span>,
+        bf16=<span class="kw">True</span>,
+    ),
+)
+trainer.train()
+
+<span class="cm"># 4. 合并LoRA权重并保存</span>
+model = model.merge_and_unload()
+model.save_pretrained(<span class="str">"./final-model"</span>)</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEW -->
+<section class="section section-dark" id="interview">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">INTERVIEW</span>
+      <h2>模拟面试题库</h2>
+      <p>覆盖ML基础、深度学习、系统设计、代码题，附详细解析</p>
+    </div>
+    <div class="interview-tabs">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="int-ml">ML基础</button>
+        <button class="tab-btn" data-tab="int-dl">深度学习</button>
+        <button class="tab-btn" data-tab="int-llm">LLM/NLP</button>
+        <button class="tab-btn" data-tab="int-system">系统设计</button>
+        <button class="tab-btn" data-tab="int-code">代码题</button>
+      </div>
+      <div class="tab-content">
+        <div class="tab-panel active" id="tab-int-ml">
+          <div class="qa-list" id="qa-ml"></div>
+        </div>
+        <div class="tab-panel" id="tab-int-dl">
+          <div class="qa-list" id="qa-dl"></div>
+        </div>
+        <div class="tab-panel" id="tab-int-llm">
+          <div class="qa-list" id="qa-llm"></div>
+        </div>
+        <div class="tab-panel" id="tab-int-system">
+          <div class="qa-list" id="qa-system"></div>
+        </div>
+        <div class="tab-panel" id="tab-int-code">
+          <div class="qa-list" id="qa-code"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="section" id="resources">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">RESOURCES</span>
+      <h2>精选学习资源</h2>
+      <p>经过筛选的高质量资源，避免信息过载</p>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-category">
+        <h3>📚 必读书籍</h3>
+        <div class="resource-list">
+          <div class="resource-item"><div class="resource-title">《Hands-On Machine Learning》</div><div class="resource-desc">Aurélien Géron著，最好的ML入门实战书，配合sklearn+TensorFlow</div><div class="resource-level level-beginner">入门</div></div>
+          <div class="resource-item"><div class="resource-title">《Deep Learning》花书</div><div class="resource-desc">Goodfellow等著，深度学习理论圣经，适合进阶系统学习</div><div class="resource-level level-advanced">进阶</div></div>
+          <div class="resource-item"><div class="resource-title">《Designing ML Systems》</div><div class="resource-desc">Chip Huyen著，ML系统工程化必读，面试系统设计必备</div><div class="resource-level level-advanced">进阶</div></div>
+          <div class="resource-item"><div class="resource-title">《Pattern Recognition and ML》</div><div class="resource-desc">Bishop著，PRML，数学推导严谨，深入理解算法原理</div><div class="resource-level level-advanced">进阶</div></div>
+        </div>
+      </div>
+      <div class="resource-category">
+        <h3>🎓 在线课程</h3>
+        <div class="resource-list">
+          <div class="resource-item"><div class="resource-title">fast.ai 实用深度学习</div><div class="resource-desc">自上而下的教学方法，快速上手，免费且高质量</div><div class="resource-level level-beginner">入门</div></div>
+          <div class="resource-item"><div class="resource-title">Stanford CS231n</div><div class="resource-desc">计算机视觉经典课程，卷积神经网络深度讲解</div><div class="resource-level level-mid">中级</div></div>
+          <div class="resource-item"><div class="resource-title">Stanford CS224n</div><div class="resource-desc">NLP深度学习课程，Transformer到LLM系统讲解</div><div class="resource-level level-mid">中级</div></div>
+          <div class="resource-item"><div class="resource-title">Hugging Face课程</div><div class="resource-desc">LLM实践课程，NLP/Diffusion/RL全覆盖，免费</div><div class="resource-level level-mid">中级</div></div>
+        </div>
+      </div>
+      <div class="resource-category">
+        <h3>🛠️ 必备工具</h3>
+        <div class="resource-list">
+          <div class="resource-item"><div class="resource-title">PyTorch</div><div class="resource-desc">深度学习框架首选，动态图更易调试，学术界工业界双标准</div><div class="resource-level level-beginner">必学</div></div>
+          <div class="resource-item"><div class="resource-title">Hugging Face Transformers</div><div class="resource-desc">预训练模型一站式库，加载、微调、推理全覆盖</div><div class="resource-level level-beginner">必学</div></div>
+          <div class="resource-item"><div class="resource-title">Weights & Biases</div><div class="resource-desc">实验追踪与可视化，对比实验必备，简历加分项</div><div class="resource-level level-mid">推荐</div></div>
+          <div class="resource-item"><div class="resource-title">LangChain / LlamaIndex</div><div class="resource-desc">LLM应用开发框架，快速构建RAG、Agent等应用</div><div class="resource-level level-mid">推荐</div></div>
+        </div>
+      </div>
+      <div class="resource-category">
+        <h3>🏆 实战平台</h3>
+        <div class="resource-list">
+          <div class="resource-item"><div class="resource-title">Kaggle</div><div class="resource-desc">数据科学竞赛平台，免费GPU，顶级的学习社区和Notebooks</div><div class="resource-level level-beginner">必用</div></div>
+          <div class="resource-item"><div class="resource-title">Google Colab / Kaggle Notebook</div><div class="resource-desc">免费GPU/TPU，直接在云端运行Jupyter Notebook</div><div class="resource-level level-beginner">必用</div></div>
+          <div class="resource-item"><div class="resource-title">Papers With Code</div><div class="resource-desc">最新论文+代码实现，跟踪SOTA，了解前沿进展</div><div class="resource-level level-advanced">进阶</div></div>
+          <div class="resource-item"><div class="resource-title">LeetCode ML题库</div><div class="resource-desc">ML相关算法题，面试编程环节必刷，尤其是数组矩阵类</div><div class="resource-level level-mid">面试</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="nav-logo">🤖 AI转行指南</span>
+        <p>为程序员量身定制的AI学习路径</p>
+      </div>
+      <div class="footer-links">
+        <a href="#roadmap">路线图</a>
+        <a href="#theory">理论</a>
+        <a href="#demos">Demo</a>
+        <a href="#interview">面试</a>
+        <a href="#resources">资源</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>持续更新中 · 祝你转行顺利 🚀</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
