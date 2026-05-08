@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 转型指南 — 程序员的 AI 学习路线图</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#0a0a0f',
+            'bg-secondary': '#12121a',
+            'bg-card': '#1a1a2e',
+            'accent-purple': '#7c3aed',
+            'accent-blue': '#3b82f6',
+            'accent-cyan': '#06b6d4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg-primary text-slate-100 font-sans min-h-screen">
+
+  <!-- Header -->
+  <header id="site-header" class="sticky top-0 z-50 border-b border-white/5" style="background: rgba(10,10,15,0.95); backdrop-filter: blur(12px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="logo-icon w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm">AI</div>
+          <div>
+            <div class="font-semibold text-sm text-white">AI 转型指南</div>
+            <div class="text-xs text-slate-500">程序员的 AI 学习路线图</div>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="hidden sm:flex items-center gap-1">
+          <button class="tab-btn active" data-section="theory">
+            <span class="tab-icon">📚</span>
+            <span>理论知识</span>
+          </button>
+          <button class="tab-btn" data-section="demos">
+            <span class="tab-icon">🧪</span>
+            <span>交互演示</span>
+          </button>
+          <button class="tab-btn" data-section="interview">
+            <span class="tab-icon">🎯</span>
+            <span>模拟面试</span>
+          </button>
+        </nav>
+
+        <!-- Progress Badge -->
+        <div class="flex items-center gap-3">
+          <div class="progress-badge hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);">
+            <div class="w-2 h-2 rounded-full bg-accent-purple animate-pulse"></div>
+            <span id="progress-text">0% 完成</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div class="flex sm:hidden gap-1 pb-2 overflow-x-auto">
+        <button class="tab-btn active flex-shrink-0" data-section="theory">📚 理论</button>
+        <button class="tab-btn flex-shrink-0" data-section="demos">🧪 演示</button>
+        <button class="tab-btn flex-shrink-0" data-section="interview">🎯 面试</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Hero Banner (shown only on first visit) -->
+    <div id="hero-banner" class="hero-banner mb-8 p-6 sm:p-8 rounded-2xl hidden">
+      <div class="max-w-2xl">
+        <div class="text-xs font-semibold text-accent-cyan uppercase tracking-widest mb-3">面向程序员的 AI 转型路径</div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white mb-3 leading-tight">
+          系统掌握 AI 知识，<br/>从工程师到 AI 从业者
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+          涵盖数学基础、机器学习、深度学习、NLP、计算机视觉、MLOps 全链路知识，配合交互式 Demo 和模拟面试，帮助你高效完成职业转型。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <div class="stat-pill">📖 6 大学习路径</div>
+          <div class="stat-pill">🧪 4 个交互 Demo</div>
+          <div class="stat-pill">🎯 75+ 面试题</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== THEORY SECTION ======================== -->
+    <section id="section-theory" class="section-panel">
+      <div class="flex gap-6">
+        <!-- Sidebar -->
+        <aside id="theory-sidebar" class="w-56 flex-shrink-0 hidden lg:block">
+          <div class="sticky top-24">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3 px-2">学习路径</div>
+            <nav id="theory-nav" class="space-y-1"></nav>
+          </div>
+        </aside>
+
+        <!-- Mobile category selector -->
+        <div class="lg:hidden w-full mb-6">
+          <div id="theory-nav-mobile" class="flex gap-2 overflow-x-auto pb-2"></div>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex-1 min-w-0">
+          <!-- Category header -->
+          <div id="theory-category-header" class="mb-6"></div>
+          <!-- Topic cards grid -->
+          <div id="theory-topics" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== DEMOS SECTION ======================== -->
+    <section id="section-demos" class="section-panel hidden">
+      <!-- Demo selector grid -->
+      <div id="demo-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+
+      <!-- Demo workspace -->
+      <div id="demo-workspace" class="hidden">
+        <div class="flex items-center gap-3 mb-6">
+          <button id="demo-back-btn" class="back-btn">← 返回</button>
+          <h2 id="demo-title" class="text-lg font-semibold text-white"></h2>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <!-- Canvas area -->
+          <div class="xl:col-span-2 space-y-4">
+            <div id="demo-canvas-container" class="demo-canvas-wrapper">
+              <canvas id="demo-canvas" class="w-full h-full"></canvas>
+            </div>
+            <!-- Secondary chart area -->
+            <div id="demo-chart-container" class="hidden demo-chart-wrapper">
+              <canvas id="demo-chart"></canvas>
+            </div>
+          </div>
+          <!-- Controls panel -->
+          <div class="space-y-4">
+            <div id="demo-controls" class="demo-controls-panel"></div>
+            <div id="demo-explanation" class="demo-explanation-panel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== INTERVIEW SECTION ======================== -->
+    <section id="section-interview" class="section-panel hidden">
+
+      <!-- Setup screen -->
+      <div id="interview-setup">
+        <div class="mb-8 text-center">
+          <h2 class="text-2xl font-bold text-white mb-2">模拟面试</h2>
+          <p class="text-slate-400">选择面试类型和难度，开始限时练习</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 max-w-3xl mx-auto">
+          <!-- Category -->
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">面试类型</div>
+            <div id="interview-category-btns" class="space-y-2"></div>
+          </div>
+          <!-- Difficulty -->
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">难度级别</div>
+            <div id="interview-difficulty-btns" class="space-y-2"></div>
+          </div>
+          <!-- Count -->
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">题目数量</div>
+            <div id="interview-count-btns" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="text-center mb-8">
+          <button id="interview-start-btn" class="start-interview-btn">
+            开始面试 →
+          </button>
+        </div>
+
+        <!-- History -->
+        <div id="interview-history-section" class="max-w-3xl mx-auto">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">历史记录</div>
+          <div id="interview-history-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Active interview screen -->
+      <div id="interview-active" class="hidden max-w-3xl mx-auto">
+        <!-- Progress bar -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="text-sm text-slate-400">
+            第 <span id="q-current">1</span> / <span id="q-total">5</span> 题
+          </div>
+          <div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden">
+            <div id="q-progress-bar" class="h-full bg-gradient-to-r from-accent-purple to-accent-blue rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div id="q-category-badge" class="category-badge"></div>
+        </div>
+
+        <!-- Question card -->
+        <div id="question-card" class="question-card mb-6">
+          <!-- Timer ring -->
+          <div class="flex items-start justify-between mb-4">
+            <div id="q-difficulty-badge" class="difficulty-badge"></div>
+            <div class="timer-container">
+              <svg class="timer-svg" viewBox="0 0 36 36">
+                <circle class="timer-track" cx="18" cy="18" r="15.9"/>
+                <circle id="timer-ring" class="timer-ring" cx="18" cy="18" r="15.9"/>
+              </svg>
+              <div id="timer-display" class="timer-display">--</div>
+            </div>
+          </div>
+
+          <div id="q-topic-label" class="text-xs text-accent-cyan mb-2"></div>
+          <p id="q-text" class="text-white text-base leading-relaxed mb-4"></p>
+
+          <div id="q-code-template" class="hidden mb-4">
+            <pre class="language-python"><code id="q-code-content"></code></pre>
+          </div>
+
+          <div class="flex gap-2 flex-wrap">
+            <button id="hint-btn" class="hint-btn">💡 提示</button>
+            <button id="done-btn" class="done-btn">完成作答 →</button>
+          </div>
+          <div id="hint-text" class="hidden mt-3 p-3 rounded-lg text-sm text-slate-300" style="background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.2);"></div>
+        </div>
+
+        <!-- Answer reveal (hidden until done) -->
+        <div id="answer-reveal" class="hidden">
+          <div class="answer-card mb-4">
+            <div class="text-xs font-semibold text-accent-cyan uppercase tracking-widest mb-3">参考答案</div>
+            <p id="q-answer" class="text-slate-300 text-sm leading-relaxed mb-4"></p>
+          </div>
+
+          <div class="rubric-card mb-6">
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">自我评分 — 勾选你答到的要点</div>
+            <div id="rubric-list" class="space-y-2 mb-4"></div>
+            <div class="flex items-center justify-between pt-3 border-t border-white/5">
+              <span class="text-sm text-slate-400">本题得分</span>
+              <span id="q-score-display" class="text-lg font-bold text-white">0 / 0</span>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="next-btn" class="next-btn">下一题 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results screen -->
+      <div id="interview-results" class="hidden max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <div id="results-emoji" class="text-5xl mb-3">🎯</div>
+          <h2 class="text-2xl font-bold text-white mb-1">面试完成</h2>
+          <p id="results-band" class="text-slate-400"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div class="results-stat-card text-center">
+            <div id="res-score" class="text-3xl font-bold text-white mb-1">0%</div>
+            <div class="text-xs text-slate-500">综合得分</div>
+          </div>
+          <div class="results-stat-card text-center">
+            <div id="res-questions" class="text-3xl font-bold text-white mb-1">0</div>
+            <div class="text-xs text-slate-500">完成题目</div>
+          </div>
+          <div class="results-stat-card text-center">
+            <div id="res-time" class="text-3xl font-bold text-white mb-1">0m</div>
+            <div class="text-xs text-slate-500">用时</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <div class="chart-card">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">各题得分</div>
+            <canvas id="results-bar-chart" height="200"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">能力雷达</div>
+            <canvas id="results-radar-chart" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="flex gap-3 justify-center">
+          <button id="review-theory-btn" class="secondary-btn">📚 复习弱项</button>
+          <button id="retry-btn" class="primary-btn">再来一次</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="demos.js"></script>
+  <script src="interview.js"></script>
+</body>
+</html>
